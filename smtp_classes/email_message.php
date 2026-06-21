@@ -901,10 +901,8 @@ class email_message_class
 						$body.=$block;
 					}
 					fclose($file);
-					if((GetType($size)=="integer"
-					&& strlen($body)>$size)
-					|| (function_exists("get_magic_quotes_runtime")
-					&& get_magic_quotes_runtime()))
+					if((is_int($size)
+					&& strlen($body)>$size))
 						$body=StripSlashes($body);
 					if(GetType($size)=="integer"
 					&& strlen($body)!=$size)
@@ -1813,7 +1811,7 @@ class email_message_class
 			return($this->error);
 		switch($this->body_parts)
 		{
-			case 0;
+            case 0:
 				$this->body=$part;
 				break;
 			case 1:
